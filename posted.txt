@@ -46,3 +46,5 @@ https://www.fr.de/hessen/hundesenior-findet-nach-wurf-ueber-tierheimzaun-neues-z
 https://www.fr.de/hessen/rollstuhl-hund-450-euro-budget-kaufungerin-hat-angst-vor-obdachlosigkeit-94613484.html
 https://www.fr.de/hessen/wetter-in-hessen-dwd-warnt-vor-glatteis-und-warmer-nase-94614422.html
 https://www.fr.de/hessen/haus-in-huenfelden-kirberg-brennt-bewohner-wird-vermisst-zr-94615665.html
+weather:2026-12-01
+https://www.fr.de/hessen/vier-kilo-klumpen-im-schornstein-hanauer-fragt-sich-ob-er-einen-meteoriten-gefunden-hat-94613105.html
