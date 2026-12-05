@@ -78,3 +78,4 @@ weather:2026-12-05
 https://verwaltungsportal.hessen.de/
 https://www.hessen.de/handeln/bilanzen-der-21-legislaturperiode
 https://www.hessen.de/handeln/themen-der-20-legislaturperiode
+https://www.hessen.de/regierung/ministerpraesidenten-seit-1945
