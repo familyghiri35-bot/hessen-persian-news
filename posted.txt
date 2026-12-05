@@ -74,3 +74,5 @@ https://www.fr.de/hessen/a3-am-offenbacher-kreuz-gesperrt-umleitungen-am-sonntag
 https://www.fr.de/hessen/bundeswehr-in-friedberg-rund-700-soldaten-fuer-ray-barracks-94622232.html
 https://www.hessen.de/Themen-A-Z
 https://www.dwd.de/DE/wetter/wetterundklima_vorort/hessen/hessen_node.html
+weather:2026-12-05
+https://verwaltungsportal.hessen.de/
