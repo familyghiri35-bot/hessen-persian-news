@@ -81,3 +81,5 @@ https://www.hessen.de/handeln/themen-der-20-legislaturperiode
 https://www.hessen.de/regierung/ministerpraesidenten-seit-1945
 https://www.fr.de/hessen/unfall-auf-b54-bei-taunusstein-zwei-maenner-schwer-verletzt-94624629.html
 https://www.fr.de/hessen/gesundheitsrisiko-hessen-arbeiten-auch-wenn-sie-krank-sind-94624237.html
+weather:2026-12-06
+https://www.fr.de/hessen/fast-alle-abiturienten-der-swiss-international-school-fallen-durch-94624232.html
