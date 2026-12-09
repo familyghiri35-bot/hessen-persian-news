@@ -102,3 +102,5 @@ https://www.fr.de/hessen/dwd-unwetterwarnung-fuer-hessen-glatteisgefahr-der-stuf
 https://www.fr.de/hessen/baecker-sterben-in-hessen-traditionsbetriebe-schliessen-trotz-milliardenumsatz-94626159.html
 https://www.fr.de/hessen/wetter-in-hessen-dwd-warnt-vor-glatteis-und-unwetter-zr-94629278.html
 https://www.fr.de/hessen/schulbus-rutscht-in-graben-glatteis-sorgt-in-hessen-fuer-viele-unfaelle-94629102.html
+weather:2026-12-09
+https://www.fr.de/hessen/weniger-niedriglohn-jobs-in-hessen-frauen-holen-beim-gehalt-auf-94628150.html
