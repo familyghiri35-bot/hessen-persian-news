@@ -109,3 +109,5 @@ https://www.fr.de/verbraucher/wohnung-herbst-winter-heizkosten-sparen-tipps-effi
 https://www.fr.de/hessen/was-us-unternehmer-larry-griffith-so-gut-an-fulda-gefaellt-zr-94630616.html
 https://www.fr.de/hessen/pflanzenschutzmittel-in-hessens-baechen-bei-regen-steigen-grenzwerte-um-ein-vielfaches-94631309.html
 https://www.fr.de/hessen/weisse-weihnachten-in-suedhessen-so-oft-lag-seit-1950-schnee-94630347.html
+weather:2026-12-10
+https://www.fr.de/hessen/uber-laengste-fahrt-2026-von-bad-camberg-nach-frankreich-94630299.html
