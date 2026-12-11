@@ -116,3 +116,5 @@ https://www.fr.de/hessen/autozulieferer-schliesst-werk-in-hessen-60-jobs-weg-946
 https://www.fr.de/hessen/wetter-in-hessen-chance-auf-weisse-weihnachten-und-schnee-94632202.html
 https://www.fr.de/hessen/wetter-in-hessen-dwd-meldet-schnee-glaette-und-sturmboeen-zr-94632992.html
 https://www.fr.de/hessen/hessens-klimagesetz-opposition-fordert-rueckzug-des-entwurfs-94633036.html
+weather:2026-12-11
+https://www.fr.de/hessen/wind-ungemuetliches-wetter-in-hessen-dwd-erwartet-glaette-regen-und-zr-94631057.html
