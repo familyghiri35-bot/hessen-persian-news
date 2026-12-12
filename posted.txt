@@ -123,3 +123,5 @@ https://www.fr.de/hessen/boris-rhein-zu-siegmund-wahl-afd-sieg-hochdemokratisch-
 https://www.fr.de/hessen/galeria-kaufhof-mehrere-filialen-in-hessen-wackeln-zr-94634088.html
 https://www.fr.de/hessen/wetter-in-hessen-dwd-erwartet-schnee-glaette-und-regen-zr-94634881.html
 https://www.fr.de/hessen/hessen-kuerzt-referendariat-und-holt-damit-kuerzerekord-fuer-deutschland-94631027.html
+weather:2026-12-12
+https://www.fr.de/hessen/cdu-streit-ueber-die-afd-warum-es-boris-rhein-nach-rechts-treibt-94634678.html
