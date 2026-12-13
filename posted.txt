@@ -130,3 +130,5 @@ https://www.fr.de/hessen/wetter-in-hessen-dwd-warnt-vor-schneeschauern-und-glaet
 https://www.fr.de/hessen/gema-gebuehren-staedte-streichen-musik-auf-weihnachtsmaerkten-zr-94634773.html
 https://www.fr.de/hessen/wetter-in-hessen-dwd-erwartet-glaette-und-dauerregen-zr-94635806.html
 https://www.fr.de/hessen/62-millionen-streams-giessener-betreiben-deutschlands-groessten-harry-potter-podcast-94635566.html
+weather:2026-12-13
+https://www.fr.de/hessen/mein-kleiner-suesser-flitzer-kasselerin-nach-raederklau-schockiert-94635644.html
