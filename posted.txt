@@ -137,3 +137,5 @@ https://www.fr.de/hessen/corona-als-arbeitsunfall-bundessozialgericht-kassel-ent
 https://www.fr.de/hessen/diabetes-typ-in-hessen-immer-mehr-juengere-erkrankt-94636221.html
 https://www.fr.de/hessen/wetter-in-hessen-dauerregen-am-montag-milderung-ab-dienstag-zr-94636573.html
 https://www.fr.de/hessen/erst-panik-dann-herzinfarkt-angstoerungen-nehmen-in-hessen-zu-94636194.html
+weather:2026-12-14
+https://www.fr.de/hessen/artenschutz-in-der-rhoen-drei-seltene-wasserbewohner-erholen-sich-zr-94635957.html
