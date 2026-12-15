@@ -144,3 +144,5 @@ https://www.fr.de/hessen/gender-verbot-beim-hr-hessen-beschliesst-neues-gesetz-9
 https://www.fr.de/hessen/verkehrswarnung-hessen-schaeden-und-sperrungen-auf-a3-a4-a5-94638177.html
 https://www.fr.de/hessen/wetter-in-hessen-truebe-aussichten-aber-mild-bis-11-grad-zr-94638460.html
 https://www.fr.de/hessen/nahe-hessischer-grenze-person-in-wohnhaus-getoetet-verdaechtiger-festgenommen-94637063.html
+weather:2026-12-15
+https://www.fr.de/hessen/hessen-hat-1200-megawatt-rechenzentren-und-will-den-wildwuchs-stoppen-94638447.html
