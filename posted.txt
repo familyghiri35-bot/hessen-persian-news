@@ -155,3 +155,4 @@ weather:2026-12-16
 https://www.fr.de/hessen/wintersonnenwende-kuerzester-tag-des-jahres-und-sonnenlauf-zr-94639699.html
 https://www.fr.de/hessen/verkehr-hessen-warnungen-und-sperrungen-auf-a3-a45-a66-94638177.html
 https://www.fr.de/hessen/verkehr-hessen-sperrungen-und-warnungen-auf-a3-a5-a66-94638177.html
+https://www.fr.de/hessen/verkehr-hessen-aktuell-baustellen-auf-a3-a5-a7-94638177.html
