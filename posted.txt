@@ -160,3 +160,4 @@ https://www.fr.de/hessen/stau-in-hessen-aktuell-a3-sperrung-und-engpaesse-auf-a4
 weather:2026-12-17
 https://www.fr.de/hessen/gender-pay-gap-in-hessen-sinkt-2026-auf-16-prozent-zr-94642283.html
 https://www.fr.de/hessen/musterung-in-hessen-bundeswehr-plant-kassel-und-wiesbaden-94642393.html
+https://www.fr.de/hessen/stau-in-hessen-22-minuten-stillstand-auf-a67-behinderung-auf-a3-94638177.html
