@@ -157,3 +157,5 @@ https://www.fr.de/hessen/verkehr-hessen-warnungen-und-sperrungen-auf-a3-a45-a66-
 https://www.fr.de/hessen/verkehr-hessen-sperrungen-und-warnungen-auf-a3-a5-a66-94638177.html
 https://www.fr.de/hessen/verkehr-hessen-aktuell-baustellen-auf-a3-a5-a7-94638177.html
 https://www.fr.de/hessen/stau-in-hessen-aktuell-a3-sperrung-und-engpaesse-auf-a45-und-a5-94638177.html
+weather:2026-12-17
+https://www.fr.de/hessen/gender-pay-gap-in-hessen-sinkt-2026-auf-16-prozent-zr-94642283.html
