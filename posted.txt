@@ -174,3 +174,4 @@ https://www.fr.de/hessen/verkehr-in-hessen-vollsperrungen-auf-a5-und-a7-aktuell-
 weather:2026-12-19
 https://www.fr.de/hessen/unfall-auf-a661-bei-offenbach-drei-pkw-kollidiert-zr-94646741.html
 https://www.fr.de/hessen/pflegereform-mehrkosten-fuer-kinderlose-und-gutverdiener-zr-94646161.html
+https://www.fr.de/hessen/verkehr-hessen-aktuell-lage-auf-a3-a5-a7-und-a66-94638177.html
