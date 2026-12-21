@@ -185,3 +185,5 @@ https://www.fr.de/hessen/boris-rhein-schliesst-koalition-mit-der-afd-in-hessen-a
 https://www.fr.de/hessen/wohnhaus-in-homberg-eingestuerzt-zwei-menschen-gerettet-94647681.html
 https://www.fr.de/hessen/wetter-in-hessen-dwd-meldet-regen-und-wind-in-den-folgetagen-zr-94647914.html
 https://www.fr.de/hessen/bus-und-bahn-im-werra-meissner-kreis-wo-die-anbindung-am-besten-und-wo-am-schwaechsten-ist-94644803.html
+weather:2026-12-21
+https://www.fr.de/hessen/panzer-statt-loks-wie-kasseler-alstom-beschaeftigte-auf-uebernahme-blicken-94647669.html
