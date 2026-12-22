@@ -195,3 +195,4 @@ weather:2026-12-22
 https://www.fr.de/hessen/verkehr-hessen-aktuell-warnung-auf-a3-a7-und-a45-sperre-94648662.html
 https://www.fr.de/hessen/wetter-in-hessen-dwd-erwartet-regen-und-glaette-im-bergland-zr-94649479.html
 https://www.fr.de/hessen/grippe-und-corona-in-hessen-infektzahlen-vor-weihnachten-steigen-94650128.html
+https://www.fr.de/hessen/wetter-in-hessen-dwd-vorhersage-fuer-die-feiertage-94650395.html
