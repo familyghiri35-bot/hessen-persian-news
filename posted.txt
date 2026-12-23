@@ -197,3 +197,5 @@ https://www.fr.de/hessen/wetter-in-hessen-dwd-erwartet-regen-und-glaette-im-berg
 https://www.fr.de/hessen/grippe-und-corona-in-hessen-infektzahlen-vor-weihnachten-steigen-94650128.html
 https://www.fr.de/hessen/wetter-in-hessen-dwd-vorhersage-fuer-die-feiertage-94650395.html
 https://www.fr.de/hessen/wetter-in-hessen-dwd-erwartet-milde-und-nasse-weihnachten-zr-94651288.html
+weather:2026-12-23
+https://www.fr.de/hessen/verkehr-hessen-sperrungen-an-a66-a661-und-a3-warnung-94648662.html
