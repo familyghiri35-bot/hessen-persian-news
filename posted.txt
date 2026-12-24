@@ -205,3 +205,4 @@ https://www.fr.de/hessen/blitzeranhaenger-in-hessen-angezuendet-hoher-sachschade
 weather:2026-12-24
 https://www.fr.de/hessen/verkehr-hessen-sperrungen-an-a66-und-a661-sowie-lage-auf-a3-und-a5-94648662.html
 https://www.fr.de/hessen/verkehr-hessen-aktuell-unfaelle-und-sperrungen-auf-a3-a5-a66-94648662.html
+https://www.fr.de/hessen/verkehr-hessen-warnungen-auf-a3-und-sperrungen-an-a66-94648662.html
