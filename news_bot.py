@@ -104,11 +104,4 @@ def fetch_dwd_weather():
         "precipitation_probability_max&timezone=Europe%2FBerlin&forecast_days=1"
     )
     try:
-        with urllib.request.urlopen(url, timeout=15) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-    except Exception as e:
-        print(f"Weather fetch error: {e}")
-        return None
-
-    daily = data.get("daily", {})
-    t_max = daily.get("temperature_2
+        with urllib.request.urlopen(
