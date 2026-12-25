@@ -60,4 +60,94 @@ def send_telegram(text):
         return False
 
 
-def
+def call_gemini(prompt):
+    if not API_KEY:
+        print("Missing GEMINI_API_KEY.")
+        return None
+    base = "https://generativelanguage.googleapis.com/v1beta/models/"
+    for model in GEMINI_MODELS:
+        url = base + model + ":generateContent?key=" + API_KEY
+        payload = {"contents": [{"parts": [{"text": prompt}]}]}
+        data = json.dumps(payload).encode("utf-8")
+        hdrs = {"Content-Type": "application/json"}
+        req = urllib.request.Request(url, data=data, headers=hdrs)
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                raw = resp.read().decode("utf-8")
+                result = json.loads(raw)
+                cands = result.get("candidates", [])
+                if cands:
+                    parts = cands[0].get("content", {}).get("parts", [])
+                    if parts:
+                        return parts[0].get("text", "").strip()
+        except Exception as e:
+            print(f"Gemini error ({model}): {e}")
+            continue
+    return None
+
+
+def fetch_weather():
+    url = (
+        "https://api.open-meteo.com/v1/forecast"
+        "?latitude=50.1109&longitude=8.6821"
+        "&daily=weather_code,temperature_2m_max,"
+        "temperature_2m_min,precipitation_probability_max"
+        "&timezone=Europe%2FBerlin&forecast_days=1"
+    )
+    try:
+        with urllib.request.urlopen(url, timeout=15) as resp:
+            raw = resp.read().decode("utf-8")
+            data = json.loads(raw)
+    except Exception as e:
+        print(f"Weather error: {e}")
+        return None
+
+    daily = data.get("daily", {})
+    t_max = daily.get("temperature_2m_max", [None])[0]
+    t_min = daily.get("temperature_2m_min", [None])[0]
+    rain = daily.get("precipitation_probability_max", [0])[0]
+    w_code = daily.get("weather_code", [0])[0]
+
+    prompt = (
+        "یک گزارش هواشناسی کوتاه، شیک و فارسی برای امروز "
+        "فرانکفورت و ایالت هسن آلمان بنویس.\n"
+        f"بیشینه دما: {t_max} درجه\n"
+        f"کمینه دما: {t_min} درجه\n"
+        f"احتمال بارش: {rain} درصد\n"
+        f"کد وضعیت هوا (WMO): {w_code}\n"
+        "فقط متن آماده انتشار در تلگرام را بنویس و در پایان بگذار:\n"
+        "@HessenPersian"
+    )
+    return call_gemini(prompt)
+
+
+def fetch_rss(feed_url):
+    items = []
+    hdrs = {"User-Agent": "Mozilla/5.0"}
+    try:
+        req = urllib.request.Request(feed_url, headers=hdrs)
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            xml_data = resp.read()
+        root = ET.fromstring(xml_data)
+        for item in root.findall(".//item")[:8]:
+            title = (item.findtext("title") or "").strip()
+            link = (item.findtext("link") or "").strip()
+            desc = (item.findtext("description") or "").strip()
+            if title and link:
+                items.append({"title": title, "link": link, "desc": desc})
+    except Exception as e:
+        print(f"RSS error ({feed_url}): {e}")
+    return items
+
+
+def process_news(state):
+    sent_links = set(state.get("sent_links", []))
+    sent_count = 0
+    max_per_run = 3
+
+    for cat, feed_url in RSS_FEEDS:
+        if sent_count >= max_per_run:
+            break
+        items = fetch_rss(feed_url)
+        print(f"Fetched {len(items)} items from {cat}")
+        cat_sent = False
