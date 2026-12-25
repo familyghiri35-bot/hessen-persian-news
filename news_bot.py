@@ -148,7 +148,7 @@ def fetch_rss_items(feed_url):
 def process_important_news(state):
     sent_links = set(state.get("sent_links", []))
     sent_count = 0
-    max_news_per_run = 2
+    max_news_per_run = 3
 
     for feed_url in RSS_FEEDS:
         if sent_count >= max_news_per_run:
