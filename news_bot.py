@@ -42,7 +42,7 @@ def send_telegram(text):
     if not TOKEN or not CHAT_ID:
         print("Missing Telegram token or chat id.")
         return False
-    url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
+    url = "https://api.telegram.org/bot" + TOKEN + "/sendMessage"
     payload = {
         "chat_id": CHAT_ID,
         "text": text,
@@ -60,10 +60,4 @@ def send_telegram(text):
         return False
 
 
-def call_gemini(prompt):
-    if not API_KEY:
-        print("Missing GEMINI_API_KEY.")
-        return None
-    base = "https://generativelanguage.googleapis.com/v1beta/models/"
-    for model in GEMINI_MODELS:
-        url = f"{base}{model}:generateContent?key={API
+def
