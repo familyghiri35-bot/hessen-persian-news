@@ -77,4 +77,15 @@ def call_gemini(prompt):
                 result = json.loads(raw)
                 cands = result.get("candidates", [])
                 if cands:
-                    parts
+                    parts = cands[0].get("content", {}).get("parts", [])
+                    if parts:
+                        return parts[0].get("text", "").strip()
+        except Exception as e:
+            print(f"Gemini error ({model}): {e}")
+            continue
+    return None
+
+
+def fetch_weather():
+    url = (
+        "
