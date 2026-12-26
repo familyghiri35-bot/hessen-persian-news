@@ -11,15 +11,11 @@ API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 STATE_FILE = "bot_state.json"
 
 RSS_PLAN = [
-    ("هسن و فرانکفورت", "https://www.hessenschau.de/index.rss", 2),
+    ("هسن", "https://www.hessenschau.de/index.rss", 2),
     ("آلمان", "https://www.tagesschau.de/inland/index~rss2.xml", 2),
     ("ایران", "https://rss.dw.com/xml/rss-fa-all", 1),
 ]
-
-GEMINI_MODELS = [
-    "gemini-3.5-flash-lite",
-    "gemini-3.8-flash",
-]
+MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
 
 
 def load_state():
@@ -38,54 +34,56 @@ def save_state(state):
         json.dump(state, f, ensure_ascii=False, indent=2)
 
 
+def post_json(url, payload, timeout=25):
+    data = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(
+        url, data=data, headers={"Content-Type": "application/json"}
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.status, r.read().decode("utf-8")
+
+
 def send_telegram(text):
     if not TOKEN or not CHAT_ID:
-        print("Missing Telegram token or chat id.")
         return False
     url = "https://api.telegram.org/bot" + TOKEN + "/sendMessage"
-    payload = {
-        "chat_id": CHAT_ID,
-        "text": text,
-        "parse_mode": "HTML",
-        "disable_web_page_preview": False,
-    }
-    data = json.dumps(payload).encode("utf-8")
-    hdrs = {"Content-Type": "application/json"}
-    req = urllib.request.Request(url, data=data, headers=hdrs)
+    payload = {"chat_id": CHAT_ID, "text": text, "parse_mode": "HTML"}
     try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            return resp.status == 200
+        status, _ = post_json(url, payload, 20)
+        return status == 200
     except Exception as e:
-        print(f"Telegram error: {e}")
+        print("TG error:", e)
         return False
 
 
 def call_gemini(prompt):
     if not API_KEY:
-        print("Missing GEMINI_API_KEY.")
         return None
     base = "https://generativelanguage.googleapis.com/v1beta/models/"
-    for model in GEMINI_MODELS:
-        url = base + model + ":generateContent?key=" + API_KEY
-        payload = {"contents": [{"parts": [{"text": prompt}]}]}
-        data = json.dumps(payload).encode("utf-8")
-        hdrs = {"Content-Type": "application/json"}
-        req = urllib.request.Request(url, data=data, headers=hdrs)
+    payload = {"contents": [{"parts": [{"text": prompt}]}]}
+    for m in MODELS:
+        url = base + m + ":generateContent?key=" + API_KEY
         try:
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                raw = resp.read().decode("utf-8")
-                result = json.loads(raw)
-                cands = result.get("candidates", [])
-                if cands:
-                    parts = cands[0].get("content", {}).get("parts", [])
-                    if parts:
-                        return parts[0].get("text", "").strip()
+            _, raw = post_json(url, payload, 30)
+            res = json.loads(raw)
+            return res["candidates"][0]["content"]["parts"][0]["text"].strip()
         except Exception as e:
-            print(f"Gemini error ({model}): {e}")
-            continue
+            print("Gemini error:", m, e)
     return None
 
 
 def fetch_weather():
     url = (
-        "
+        "https://api.open-meteo.com/v1/forecast"
+        "?latitude=50.1109&longitude=8.6821"
+        "&daily=weather_code,temperature_2m_max,temperature_2m_min,"
+        "precipitation_probability_max&timezone=Europe%2FBerlin&forecast_days=1"
+    )
+    try:
+        with urllib.request.urlopen(url, timeout=15) as r:
+            d = json.loads(r.read().decode("utf-8"))["daily"]
+    except Exception as e:
+        print("Weather error:", e)
+        return None
+    p = (
+        "گزارش هواشناسی کوتاه فارسی برای امروز فرانکفورت و هسن بن
