@@ -68,4 +68,13 @@ def call_gemini(prompt):
     for model in GEMINI_MODELS:
         url = base + model + ":generateContent?key=" + API_KEY
         payload = {"contents": [{"parts": [{"text": prompt}]}]}
-        data = json.dumps(payload).encode("utf-
+        data = json.dumps(payload).encode("utf-8")
+        hdrs = {"Content-Type": "application/json"}
+        req = urllib.request.Request(url, data=data, headers=hdrs)
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                raw = resp.read().decode("utf-8")
+                result = json.loads(raw)
+                cands = result.get("candidates", [])
+                if cands:
+                    parts
