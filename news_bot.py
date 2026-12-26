@@ -11,9 +11,9 @@ API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 STATE_FILE = "bot_state.json"
 
 RSS_PLAN = [
-    ("هسن", "https://www.hessenschau.de/index.rss", 2),
-    ("آلمان", "https://www.tagesschau.de/inland/index~rss2.xml", 2),
-    ("ایران", "https://rss.dw.com/xml/rss-fa-all", 1),
+    ("Hessen", "https://www.hessenschau.de/index.rss", 2),
+    ("Germany", "https://www.tagesschau.de/inland/index~rss2.xml", 2),
+    ("Iran", "https://rss.dw.com/xml/rss-fa-all", 1),
 ]
 MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
 
@@ -85,5 +85,11 @@ def fetch_weather():
     except Exception as e:
         print("Weather error:", e)
         return None
+    tmax = d["temperature_2m_max"][0]
+    tmin = d["temperature_2m_min"][0]
+    rain = d["precipitation_probability_max"][0]
+    code = d["weather_code"][0]
     p = (
-        "گزارش هواشناسی کوتاه فارسی برای امروز فرانکفورت و هسن بن
+        "Write a short, neat Telegram weather report IN PERSIAN for today in "
+        "Frankfurt and Hessen, Germany.\n"
+        f"Max temp: {tmax} C | Min temp
