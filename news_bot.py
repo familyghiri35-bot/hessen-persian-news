@@ -90,6 +90,4 @@ def fetch_weather():
     rain = d["precipitation_probability_max"][0]
     code = d["weather_code"][0]
     p = (
-        "Write a short, neat Telegram weather report IN PERSIAN for today in "
-        "Frankfurt and Hessen, Germany.\n"
-        f"Max temp: {tmax} C | Min temp
+        "Write a short,
