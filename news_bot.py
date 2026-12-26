@@ -147,22 +147,26 @@ def main():
         if w and send_telegram(w):
             state["last_weather_date"] = today
 
-    sent = set(state.get("sent_links", []))
+    sent = list(state.get("sent_links", []))
     for cat, url, quota in RSS_PLAN:
         n = 0
         for title, link, desc in fetch_rss(url):
-            if n >= quota or link in sent:
+            if n >= quota:
+                break
+            if link in sent:
                 continue
             txt = call_gemini(make_prompt(cat, title, desc))
-            if not txt or "SKIP" in txt.upper():
-                sent.add(link)
+            if not txt:
+                continue
+            if "SKIP" in txt.upper():
+                sent.append(link)
                 continue
             msg = f'{txt}\n\n<a href="{link}">Source</a>\n@HessenPersian'
             if send_telegram(msg):
-                sent.add(link)
+                sent.append(link)
                 n += 1
 
-    state["sent_links"] = list(sent)
+    state["sent_links"] = sent
     save_state(state)
 
 
