@@ -51,3 +51,120 @@ def send_telegram(text):
     try:
         status, _ = post_json(url, payload, 20)
         return status == 200
+    except Exception as e:
+        print("TG error:", e)
+        return False
+
+
+def call_gemini(prompt):
+    if not API_KEY:
+        return None
+    base = "https://generativelanguage.googleapis.com/v1beta/models/"
+    payload = {"contents": [{"parts": [{"text": prompt}]}]}
+    for m in MODELS:
+        url = base + m + ":generateContent?key=" + API_KEY
+        try:
+            _, raw = post_json(url, payload, 30)
+            res = json.loads(raw)
+            return res["candidates"][0]["content"]["parts"][0]["text"].strip()
+        except Exception as e:
+            print("Gemini error:", m, e)
+    return None
+
+
+def fetch_weather():
+    url = (
+        "https://api.open-meteo.com/v1/forecast"
+        "?latitude=50.1109&longitude=8.6821"
+        "&daily=weather_code,temperature_2m_max,temperature_2m_min,"
+        "precipitation_probability_max&timezone=Europe%2FBerlin&forecast_days=1"
+    )
+    try:
+        with urllib.request.urlopen(url, timeout=15) as r:
+            d = json.loads(r.read().decode("utf-8"))["daily"]
+    except Exception as e:
+        print("Weather error:", e)
+        return None
+    tmax = d["temperature_2m_max"][0]
+    tmin = d["temperature_2m_min"][0]
+    rain = d["precipitation_probability_max"][0]
+    code = d["weather_code"][0]
+    p = (
+        "Write a short, neat Telegram weather report IN PERSIAN for today in "
+        "Frankfurt and Hessen, Germany.\n"
+        f"Max temp: {tmax} C | Min temp: {tmin} C\n"
+        f"Rain chance: {rain}% | WMO code: {code}\n"
+        "End the message with: @HessenPersian"
+    )
+    return call_gemini(p)
+
+
+def fetch_rss(url):
+    out = []
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            root = ET.fromstring(r.read())
+        for item in root.findall(".//item")[:12]:
+            t = (item.findtext("title") or "").strip()
+            l = (item.findtext("link") or "").strip()
+            ds = (item.findtext("description") or "").strip()
+            if t and l:
+                out.append((t, l, ds))
+    except Exception as e:
+        print("RSS error:", url, e)
+    return out
+
+
+def make_prompt(cat, title, desc):
+    rules = {
+        "Hessen": (
+            "If this news is about Hessen or Frankfurt (transit, local laws, "
+            "important events), write a 3-line summary IN PERSIAN with a short "
+            "emoji headline on the first line. Otherwise reply only SKIP."
+        ),
+        "Germany": (
+            "If this news is about important domestic laws, economy, migration, "
+            "or major events INSIDE Germany, write a 3-line summary IN PERSIAN "
+            "with a short emoji headline on the first line. For sports or other "
+            "countries (like Chile), reply only SKIP."
+        ),
+        "Iran": (
+            "If this news is a very important political, economic, or social "
+            "news about Iran, write a 3-line summary IN PERSIAN with a short "
+            "emoji headline on the first line. Otherwise reply only SKIP."
+        ),
+    }
+    return f"Category: {cat}\nTitle: {title}\nSummary: {desc}\n\n{rules[cat]}"
+
+
+def main():
+    state = load_state()
+    now = datetime.now(ZoneInfo("Europe/Berlin"))
+    today = now.strftime("%Y-%m-%d")
+    if 6 <= now.hour <= 10 and state.get("last_weather_date") != today:
+        w = fetch_weather()
+        if w and send_telegram(w):
+            state["last_weather_date"] = today
+
+    sent = set(state.get("sent_links", []))
+    for cat, url, quota in RSS_PLAN:
+        n = 0
+        for title, link, desc in fetch_rss(url):
+            if n >= quota or link in sent:
+                continue
+            txt = call_gemini(make_prompt(cat, title, desc))
+            if not txt or "SKIP" in txt.upper():
+                sent.add(link)
+                continue
+            msg = f'{txt}\n\n<a href="{link}">Source</a>\n@HessenPersian'
+            if send_telegram(msg):
+                sent.add(link)
+                n += 1
+
+    state["sent_links"] = list(sent)
+    save_state(state)
+
+
+if __name__ == "__main__":
+    main()
